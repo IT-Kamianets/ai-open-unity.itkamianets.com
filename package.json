@@ -1,0 +1,50 @@
+{
+  "name": "ai-open-unity",
+  "version": "0.1.0",
+  "description": "openUnity CLI agent: Unity-specific prompts, rules, skills and orchestration of the other ai-* packages.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "unity",
+    "ai",
+    "cli",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com/issues"
+  },
+  "homepage": "https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com#readme",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "bin": {
+    "open-unity": "./dist/cli.js"
+  }
+}
