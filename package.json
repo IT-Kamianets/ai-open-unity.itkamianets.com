@@ -1,50 +1,57 @@
 {
-  "name": "ai-open-unity",
-  "version": "0.1.0",
-  "description": "openUnity CLI agent: Unity-specific prompts, rules, skills and orchestration of the other ai-* packages.",
+  "name": "open-unity-cli",
+  "version": "0.0.0",
+  "description": "openUnity CLI agent: creates and edits Unity scenes from plain text, with Unity, Assetra and Firebase tools, on the IT Kamianets AI Framework.",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+  "bin": {
+    "open-unity": "./dist/cli.js"
   },
   "files": [
     "dist",
+    "prompts",
+    "rules",
+    "skills",
     "README.md",
-    "LICENSE",
-    "bin"
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "prepublishOnly": "npm run build"
+    "node": ">=24"
   },
   "keywords": [
-    "unity",
+    "agent",
     "ai",
     "cli",
-    "agent"
+    "itkamianets",
+    "ai-itkp",
+    "unity"
   ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "start": "npm run build && node dist/cli.js",
+    "test": "npm run build && node --test \"test/**/*.test.js\"",
+    "rename": "node scripts/rename.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@wawjs/ai-anthropic": "^0.1.2",
+    "@wawjs/ai-assetra": "^0.1.1",
+    "@wawjs/ai-core": "^0.4.2",
+    "@wawjs/ai-firebase": "^0.1.1",
+    "@wawjs/ai-ollama": "^0.1.2",
+    "@wawjs/ai-unity": "^0.1.1",
+    "@wawjs/ai-workspace": "^0.2.1"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com.git"
+    "url": "git+https://github.com/IT-Kamianets/open-unity-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com/issues"
+    "url": "https://github.com/IT-Kamianets/open-unity-cli/issues"
   },
-  "homepage": "https://github.com/IT-Kamianets/ai-open-unity.itkamianets.com#readme",
-  "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
-  },
-  "bin": {
-    "open-unity": "./dist/cli.js"
-  }
+  "homepage": "https://github.com/IT-Kamianets/open-unity-cli#readme"
 }
